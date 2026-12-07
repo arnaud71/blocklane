@@ -4,6 +4,10 @@ The project follows semantic versioning. Dates use the Europe/Zurich calendar. A
 
 ## Unreleased
 
+### Development-tool security patches — 7 December 2026
+
+- Update the lockfile to `cross-spawn` 7.1.2 for Windows command/argument injection fixes and `minimatch` 11.0.10 for the shared matcher-cache fix. Both satisfy the lint tools' existing supported dependency ranges. Full and runtime-only npm audits return zero findings. [Cross-spawn advisories](https://github.com/moxystudio/node-cross-spawn/security/advisories), [minimatch advisory](https://github.com/isaacs/minimatch/security/advisories/GHSA-3924-r96c-gp9w).
+
 ### Complete the development matcher security update — 23 November 2026
 
 - Update TypeScript-ESLint to 8.73.0 alongside ESLint 10.15.0 so the remaining lint-tool dependency paths resolve patched `minimatch` 11. The complete npm audit now reports zero known vulnerabilities. [TypeScript-ESLint release](https://github.com/typescript-eslint/typescript-eslint/releases/tag/v8.73.0), [matcher advisory](https://github.com/advisories/GHSA-g3hv-75wg-m249).

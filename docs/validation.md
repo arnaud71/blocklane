@@ -1,5 +1,11 @@
 # Verification status
 
+## Development-tool dependency patches — 7 December 2026
+
+A new full npm audit of the preceding PR #8 revision found a critical `cross-spawn` development dependency and a low-severity `minimatch` finding. The lockfile now resolves `cross-spawn` 7.1.2 and `minimatch` 11.0.10 under the existing ESLint and TypeScript-ESLint ranges. The Windows command/argument injection advisories require `cross-spawn` 7.1.1 or newer in its 7.x line; the matcher-cache advisory is fixed in 11.0.10. [Critical command injection](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m), [argument injection](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-m6qr-m48x-3xhh), [command detection](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-w3gc-668g-rf8f), [matcher cache](https://github.com/isaacs/minimatch/security/advisories/GHSA-3924-r96c-gp9w).
+
+Using the checksum-verified official **Node 24.23.0** distribution and npm **11.21.3**, a clean `npm ci`, `npm run check` (**784 tests across 64 files**, lint, strict TypeScript and production build), `npm run format:check` and whitespace checks passed. Full and runtime-only npm audits both report **zero known vulnerabilities** on 7 December. Local verification covers macOS arm64 and the normal lint-tool entry points. The Windows exploit behavior is documented by the upstream advisories. Browser checks run on the proposed commit in GitHub CI. The existing Vite bundle warning remains visible.
+
 ## Development matcher security update — 23 November 2026
 
 TypeScript-ESLint 8.73.0 supports the project's ESLint 10.15.0 and TypeScript 6.0.3 and updates its parser dependency to `minimatch` 11. Updating the aligned TypeScript-ESLint packages lets npm hoist the patched matcher and remove the remaining vulnerable copy. The lockfile retains the existing compatible `ignore` and `semver` entries. [Official release](https://github.com/typescript-eslint/typescript-eslint/releases/tag/v8.73.0), [parser dependency manifest](https://github.com/typescript-eslint/typescript-eslint/blob/v8.73.0/packages/typescript-estree/package.json), [security advisory](https://github.com/advisories/GHSA-g3hv-75wg-m249).
