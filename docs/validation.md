@@ -1,5 +1,15 @@
 # Verification status
 
+## Node.js security baseline — 14 December 2026
+
+The runtime proposal now requires **Node 24.24.0** within the 24.x line. The official 9 December [release notes](https://nodejs.org/en/blog/release/v24.24.0/) and [security advisory](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases/) were checked. The API uses HTTP/1.1 and does not expose the HTTP/2, mTLS or untrusted PEM-key configurations needed for the principal published attacks; this review establishes no exploit of BlockLane. Native outbound HTTPS/WSS still uses the updated TLS and Undici components.
+
+The official macOS arm64 archive matched its published SHA-256 checksum. With **Node 24.24.0 / npm 11.21.3**, a clean `npm ci`, `npm run check` (**784 tests across 64 files**, lint, strict TypeScript and build), `npm run format:check` and `git diff --check` passed in an isolated checkout. No package resolution changed. The runtime audit reported **zero vulnerabilities**; the complete audit retains **ten known development dependency entries**, addressed separately by [PR #8](https://github.com/arnaud71/blocklane/pull/8), whose lockfile audited at zero. Browser results and final CI links are recorded on the runtime PR; this paragraph makes no prior claim about that run.
+
+A separate compatibility check of the owner's unchanged `70bf605` passed **897 tests across 71 files**, lint, types and build on the same runtime. Read-only default-provider probes returned two valid, fresh Bitcoin and Ethereum snapshots 3.1 seconds apart; the GBT candidate and Ethereum pending state remained distinct from the latest included block. An additional **35 controlled tests across nine files** and an injected-clock probe checked original stale timestamps, expiry after 120 seconds, independent chains, recovery and demo mode without provider calls. The short live check establishes point-in-time availability only; Bitcoin's event connection was still initializing during the window.
+
+The official `node:24.24.0-bookworm-slim` tag resolves for Linux amd64 and arm64/v8 under OCI index digest `sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8`. This checks registry availability, not a local container build or a deployment. Existing bundle-size warnings remain visible. The owner's branch, installed runtime, provider configuration, optional HEG/FairOnChain behavior and published services were not changed.
+
 ## Text-safe responsive layout — 4 November 2026
 
 Information boards use natural-height rows for translated labels, values, units, controls and provenance. Provider-wide queue captions and coverage notices wrap fully. The outer layout reserves content-sized header/footer rows and at least 120 pixels for the scenes; shorter windows scroll vertically instead of hiding text. Compact laptop spacing preserves the existing requirement that the illustrated areas occupy more than half of a normal desktop viewport.
