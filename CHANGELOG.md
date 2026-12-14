@@ -4,6 +4,12 @@ The project follows semantic versioning. Dates use the Europe/Zurich calendar. A
 
 ## Unreleased
 
+### Node.js security update — 14 December 2026
+
+- Require Node.js 24.24.0 or newer in the 24.x LTS line, incorporating the 9 December security release. Align the npm engine requirement and lockfile, select 24.24.0 via `.nvmrc` in both CI workflows, and use the matching Node image in all three Docker stages. [Node.js release](https://nodejs.org/en/blog/release/v24.24.0/) and [security advisory](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases/).
+- Keep Node 24 and the existing application dependencies. HTTP/1.1 remains behind the operator’s HTTPS proxy; this runtime update changes neither providers nor animation semantics. No exploit of this application has been established.
+- Existing installations need a current Node binary or a rebuilt image before the next release. This proposal does not merge or deploy automatically.
+
 ### Text-safe responsive layout — 4 November 2026
 
 - Information boards grow with translated labels, large values and wrapped source names; value, unit, status and navigation occupy separate rows without clipping. Narrow Flow and Comparison views stack their details.
